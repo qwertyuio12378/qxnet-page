@@ -372,10 +372,10 @@
        <span class="mod-tag">网络选择</span>
       </div>
       <div class="mod-section" style="padding:0 16px;">
-       <div style="display:flex; justify-content:space-between; align-items:center; padding:14px 0; border-bottom:1px solid var(--border);">
+       <div style="display:flex; justify-content:space-between; align-items:center; padding:14px 0; border-bottom:1px solid var(--border);" onclick="showGenericPicker('clientCity', '客户端', clientCityOptions, document.getElementById('clientCityLabel').textContent.replace(' ›', ''), selectClientCity)">
         <div style="white-space:nowrap;">
-          <div style="font-size:17px; color:#333; font-weight:500;">客服端</div>
-          <div style="font-size:12px; color:#999; margin-top:4px;">已自动定位，无需切换</div>
+          <div style="font-size:17px; color:#333; font-weight:500;">客户端</div>
+          <div style="font-size:12px; color:#999; margin-top:4px;">选择客户端所在地，默认自动定位</div>
         </div>
         <span id="clientCityLabel" style="color:#999; font-size:15px; white-space:nowrap; margin-left:16px;">定位中... ›</span>
        </div>
@@ -2423,7 +2423,7 @@
             document.getElementById('inBurst').value = '';
             document.getElementById('duration').value = '';
             document.getElementById('serverCityLabel').textContent = '上海 ›';
-            document.getElementById('clientCityLabel').textContent = '北京市 ›';
+            document.getElementById('clientCityLabel').textContent = '定位中... ›';
             document.getElementById('ispLabel').textContent = '中国电信 ›';
             document.getElementById('netTypeLabel').textContent = 'WiFi ›';
             window._cycleLossOut = undefined;
@@ -2817,12 +2817,19 @@
         var lastRtt = 0;
         var lastMeasuredLatency = 0;
         var locatedClientCity = '';
-        function locateClientCity() {
+        function locateClientCity(force) {
             var el = document.getElementById('clientCityLabel');
             if (!el) return;
+            var cur = el.textContent.replace(' ›', '');
             var cached = '';
             try { cached = localStorage.getItem('qxnet_client_city') || ''; } catch (e) {}
+            // 已有明确城市（模板回填 / 上次手动选择）时优先保留，不再覆盖
+            if (!force && cur && cur !== '定位中...' && cur !== '未知' && cur !== '--') {
+                locatedClientCity = cur;
+                return;
+            }
             if (cached) { locatedClientCity = cached; el.textContent = cached + ' ›'; }
+            if (cached && !force) { return; }
             var settled = false;
             function finish(c) {
                 if (settled) return;
@@ -3089,7 +3096,23 @@
         }
 
         var serverCityOptions = ['上海','北京','广州','深圳','成都','杭州','武汉','西安','重庆','香港','首尔','东京','新加坡','纽约','洛杉矶','伦敦','巴黎','悉尼'];
-        var clientCityOptions = ['北京市','上海市','广州市','深圳市','成都市','杭州市','武汉市','西安市','重庆市','香港','首尔','东京','新加坡','纽约','洛杉矶','伦敦','巴黎','悉尼'];
+
+        function selectClientCity(name) {
+            var el = document.getElementById('clientCityLabel');
+            if (!el) return;
+            if (name === '自动定位') {
+                try { localStorage.removeItem('qxnet_client_city'); } catch (e) {}
+                locatedClientCity = '';
+                el.textContent = '定位中... ›';
+                locateClientCity(true);
+            } else {
+                locatedClientCity = name;
+                el.textContent = name + ' ›';
+                try { localStorage.setItem('qxnet_client_city', name); } catch (e) {}
+            }
+            updateNetStats();
+        }
+        var clientCityOptions = ['自动定位','北京市','上海市','广州市','深圳市','成都市','杭州市','武汉市','西安市','重庆市','南京市','天津市','苏州市','长沙市','郑州市','青岛市','沈阳市','乌鲁木齐市','香港','首尔','东京','新加坡','纽约','洛杉矶','伦敦','巴黎','悉尼'];
         var ispOptions = ['中国电信','中国联通','中国移动'];
         var netTypeOptions = ['WiFi','4G','5G','3G','2G'];
         var genericPickerCallback = null;
