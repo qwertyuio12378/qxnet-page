@@ -2914,11 +2914,34 @@
             return s;
         }
 
+        var NET_LINKS_LIVE = null, NET_LINKS_LOADING = false, NET_LINKS_UPDATED = '';
+
+        function loadNetLinks() {
+            if (NET_LINKS_LIVE !== null || NET_LINKS_LOADING) return;
+            NET_LINKS_LOADING = true;
+            try {
+                if (location.protocol === 'file:') { NET_LINKS_LIVE = {}; NET_LINKS_LOADING = false; return; }
+                fetch('net-links.json?t=' + Date.now(), { cache: 'no-store' })
+                    .then(function (r) { return r.ok ? r.json() : null; })
+                    .then(function (d) {
+                        NET_LINKS_LOADING = false;
+                        NET_LINKS_LIVE = (d && d.links) ? d.links : {};
+                        NET_LINKS_UPDATED = (d && d.updated) ? d.updated : '';
+                        try { updateNetStats(); } catch (e) {}
+                    })
+                    .catch(function () { NET_LINKS_LOADING = false; NET_LINKS_LIVE = {}; });
+            } catch (e) { NET_LINKS_LOADING = false; NET_LINKS_LIVE = {}; }
+        }
+
         function netLinkOf(clientCity, serverCity) {
             var s = netCityName(serverCity);
             var c = netCityName(clientCity) || s;
+            var live = NET_LINKS_LIVE && NET_LINKS_LIVE[c + '|' + s];
+            if (live) return { from: c, to: s, rtt: live[0], loss: live[1], jitter: live[2], measured: true, n: live[3] };
             var row = NET_LINKS[c + '|' + s];
             if (row) return { from: c, to: s, rtt: row[0], loss: row[1], jitter: row[2] };
+            live = NET_LINKS_LIVE && NET_LINKS_LIVE[s + '|' + s];
+            if (live) return { from: s, to: s, rtt: live[0], loss: live[1], jitter: live[2], measured: true, n: live[3], same: true };
             row = NET_LINKS[s + '|' + s];
             if (row) return { from: s, to: s, rtt: row[0], loss: row[1], jitter: row[2], same: true };
             return null;
@@ -2926,6 +2949,7 @@
 
         function updateNetStats() {
             window._skipAutoFill = false;
+            loadNetLinks();
             var s = netCityName(document.getElementById('serverCityLabel').textContent);
             var c = netCityName(document.getElementById('clientCityLabel').textContent);
             if (!c) c = locatedClientCity || '';
@@ -2942,7 +2966,7 @@
             }
             var srcEl = document.getElementById('netLinkSrc');
             if (srcEl) {
-                if (link) srcEl.textContent = '链路：' + (link.same ? ('自动定位 \u00b7 ' + link.to) : (link.from + ' \u2192 ' + link.to)) + '\uff08\u4e91\u7aef\u57fa\u51c6\uff09';
+                if (link) srcEl.textContent = '链路：' + (link.same ? ('自动定位 \u00b7 ' + link.to) : (link.from + ' \u2192 ' + link.to)) + (link.measured ? ('\uff08\u4e91\u7aef\u5b9e\u6d4b \u00b7 ' + (link.n || 1) + ' \u63a2\u9488\uff09') : '\uff08\u4e91\u7aef\u57fa\u51c6\uff09');
                 else srcEl.textContent = '链路：--';
             }
         }
