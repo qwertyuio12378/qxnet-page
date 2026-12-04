@@ -49,7 +49,7 @@ ANCHOR = {
     '纽约': ['4.2.2.1', '4.2.2.3'],
     '洛杉矶': ['4.2.2.6', '4.2.2.5'],
     '伦敦': ['195.99.66.220', '212.139.151.1'],
-    '巴黎': ['194.51.3.57', '194.51.3.56'],
+    '巴黎': ['128.93.162.123', '129.175.212.146', '194.51.3.57'],
     '悉尼': ['203.12.160.35', '203.12.160.28'],
 }
 
@@ -144,7 +144,8 @@ def run_server(server):
     if DEADLINE[0] and time.time() > DEADLINE[0]:
         return server, None, {}, 0
     for idx, ip in enumerate(ANCHOR[server]):
-        got = measure(ip, CN_PROBES + OVERSEAS_PROBES, 14)
+        PROBES_ALL = CN_PROBES + OVERSEAS_PROBES
+        got = measure(ip, PROBES_ALL, len(PROBES_ALL))
         if not got:
             continue
         # 有效性：与地理期望比值
