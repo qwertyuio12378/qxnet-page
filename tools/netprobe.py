@@ -89,18 +89,18 @@ def post(body, retry=6):
                 return json.load(r).get("id")
         except Exception as e:
             if "429" in str(e):
-                time.sleep(30 + i * 15); continue
+                time.sleep(20 + i * 10); continue
             if "timed out" in str(e) or "timed" in str(e):
                 time.sleep(10 + i * 5); continue
             time.sleep(5)
     return None
 
-def wait(mid, timeout=90):
+def wait(mid, timeout=45):
     t0 = time.time()
     while time.time() - t0 < timeout:
-        time.sleep(3)
+        time.sleep(2)
         try:
-            with urllib.request.urlopen(f"{API}/{mid}", timeout=30) as r:
+            with urllib.request.urlopen(f"{API}/{mid}", timeout=20) as r:
                 d = json.load(r)
         except Exception:
             continue
@@ -110,7 +110,7 @@ def wait(mid, timeout=90):
             return None
     return None
 
-def measure(target, locations, limit, packets=4):
+def measure(target, locations, limit, packets=3):
     mid = post({"type": "ping", "target": target,
                 "locations": [{"magic": m} for m in locations],
                 "limit": limit,
@@ -141,8 +141,10 @@ def probe_city(anchor_city):
 
 def run_server(server):
     """对某个服务器城市：验证锚点 + 采集所有探针的 RTT"""
-    for ip in ANCHOR[server]:
-        got = measure(ip, CN_PROBES + OVERSEAS_PROBES, 30)
+    if DEADLINE[0] and time.time() > DEADLINE[0]:
+        return server, None, {}, 0
+    for idx, ip in enumerate(ANCHOR[server]):
+        got = measure(ip, CN_PROBES + OVERSEAS_PROBES, 14)
         if not got:
             continue
         # 有效性：与地理期望比值
@@ -159,7 +161,7 @@ def run_server(server):
                 continue
             best = min(good, key=lambda x: x[0])
             ok[c] = (best[0], best[1], best[2], len(good))
-        if len(ok) >= max(3, len(got) * 0.5):
+        if len(ok) >= 3:
             return server, ip, ok, len(got)
     return server, None, {}, 0
 
@@ -177,7 +179,10 @@ EN2CN = {
 def normalize_city(name):
     return EN2CN.get(name, name)
 
+DEADLINE = [0.0]
+
 def main():
+    DEADLINE[0] = time.time() + 22 * 60
     out = {}
     meta = {}
     path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "net-links.json")
