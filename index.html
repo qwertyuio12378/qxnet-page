@@ -419,7 +419,6 @@
           <span id="netTimeVal" style="color:#333; font-size:14px;">--</span>
         </div>
       </div>
-      <div id="netLinkSrc" style="padding:0 16px 2px; font-size:11px; color:#999;">链路：--</div>
       <div style="text-align:right; padding:0 16px 12px; font-size:11px; color:#999;">网络数据由腾讯公司TEG网络平台部提供</div>
       <div class="mod-title">
        <span class="mod-tag">场景选择</span>
@@ -2963,11 +2962,6 @@
                 document.getElementById('netLossVal').textContent = link.loss.toFixed(2) + '%';
                 document.getElementById('netJitterVal').textContent = link.jitter.toFixed(2);
                 document.getElementById('netTimeVal').textContent = ts;
-            }
-            var srcEl = document.getElementById('netLinkSrc');
-            if (srcEl) {
-                if (link) srcEl.textContent = '链路：' + (link.same ? ('自动定位 \u00b7 ' + link.to) : (link.from + ' \u2192 ' + link.to)) + (link.measured ? ('\uff08\u4e91\u7aef\u5b9e\u6d4b \u00b7 ' + (link.n || 1) + ' \u63a2\u9488\uff09') : '\uff08\u4e91\u7aef\u57fa\u51c6\uff09');
-                else srcEl.textContent = '链路：--';
             }
         }
 
