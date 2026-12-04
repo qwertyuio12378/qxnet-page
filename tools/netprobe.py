@@ -157,7 +157,7 @@ def run_server(server):
             exp = expected(c, server)
             if exp <= 0:
                 continue
-            good = [x for x in samples if 0.35 <= x[0] / exp <= 2.8]
+            good = [x for x in samples if 0.5 <= x[0] / exp <= 1.8 and x[1] < 10]
             if not good:
                 continue
             zero = [x for x in good if x[1] == 0]
