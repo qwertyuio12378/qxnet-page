@@ -25,6 +25,12 @@ jobs:
         run: python tools/netprobe.py
       - name: Commit data
         run: |
+          python - <<'CHECK'
+          import json,sys
+          n=len(json.load(open('net-links.json'))['links'])
+          print('links',n)
+          sys.exit(0 if n>=60 else 1)
+          CHECK
           git config user.name "qxnet-bot"
           git config user.email "bot@qxnet.cc"
           git add net-links.json

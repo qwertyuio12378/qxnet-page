@@ -159,7 +159,8 @@ def run_server(server):
             good = [x for x in samples if 0.35 <= x[0] / exp <= 2.8]
             if not good:
                 continue
-            best = min(good, key=lambda x: x[0])
+            zero = [x for x in good if x[1] == 0]
+            best = min(zero or good, key=lambda x: x[0])
             ok[c] = (best[0], best[1], best[2], len(good))
         if len(ok) >= 3:
             return server, ip, ok, len(got)
