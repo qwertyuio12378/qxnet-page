@@ -995,7 +995,7 @@
             if (el) el.classList.add('active');
             updateNavBar(page);
             syncTabActive(page);
-            window.scrollTo(0, 0);
+            scrollPageToTop();
             setTimeout(function(){ isPoppingState = false; }, 50);
         }
 
@@ -1807,6 +1807,14 @@
             ind.style.width = it.offsetWidth + 'px';
         }
 
+        function scrollPageToTop() {
+            window.scrollTo(0, 0);
+            if (document.body) document.body.scrollTop = 0;
+            if (document.documentElement) document.documentElement.scrollTop = 0;
+            var pc = document.getElementById('pageContainer');
+            if (pc) pc.scrollTop = 0;
+        }
+
         function switchTab(tab) {
             try {
                 if (currentPage && currentPage !== tab) localStorage.setItem('qnet_scroll_' + currentPage, String(window.scrollY || 0));
@@ -1836,9 +1844,7 @@
             }
             // 双保险：先下一帧，再延迟一小段，确保页面完全渲染后再滚回顶部
             var resetScroll = function() {
-                window.scrollTo(0, 0);
-                if (document.body) document.body.scrollTop = 0;
-                if (document.documentElement) document.documentElement.scrollTop = 0;
+                scrollPageToTop();
                 if (tab === 'workbench') {
                     var page = document.getElementById('page-workbench');
                     if (page) page.scrollTop = 0;
@@ -2083,6 +2089,7 @@
                 document.querySelectorAll('.page').forEach(function (p) { p.classList.remove('active'); });
                 document.getElementById('page-template-edit').classList.add('active');
                 updateNavBar('template-edit');
+                scrollPageToTop();
                 fillParamSelects();
                 if (!isPoppingState) {
                     pageStack.push('template-edit');
@@ -2343,6 +2350,7 @@
             document.querySelectorAll('.page').forEach(function (p) { p.classList.remove('active'); });
             document.getElementById('page-template-edit').classList.add('active');
             updateNavBar('template-edit');
+            scrollPageToTop();
             if (!isPoppingState && pageStack[pageStack.length-1] !== 'template-edit') {
                 pageStack.push('template-edit');
                 history.pushState({page: 'template-edit'}, '');
