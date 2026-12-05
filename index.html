@@ -1369,7 +1369,7 @@
             var sceneCfg = (selectedScene && selectedScene.config) ? selectedScene.config : {};
             var isSceneTpl = (selectedScene && isSceneType(selectedScene.type)) || isSceneType(document.getElementById('templateTypeVal').value);
             function cfg(key, inputId) {
-                if (isSceneTpl && key === 'out_delay' && lastMeasuredLatency > 0) return lastMeasuredLatency;
+                if (isSceneTpl && key === 'out_delay' && lastMeasuredLatency > 0) return Math.round(lastMeasuredLatency);
                 if (isSceneTpl && key === 'in_delay' && lastMeasuredLatency > 0) return Math.round(lastMeasuredLatency * 0.9);
                 if (sceneCfg[key] !== undefined && sceneCfg[key] !== DEFAULT_VALUE) return sceneCfg[key];
                 return getInputValueAsInt(inputId);
@@ -2305,6 +2305,7 @@
                 if (item.dataset.name === scene.name) item.classList.add('active');
             });
             loadConfigToForm(scene.config);
+            updateNetStats();
             if (isRunning) {
                 updateQNetConfig();
                 setTimeout(function () {
@@ -2984,6 +2985,15 @@
             return null;
         }
 
+        function netTypeExtraDelay() {
+            var nt = document.getElementById('netTypeLabel').textContent.replace(' \u203a', '');
+            if (nt === '4G') return 15;
+            if (nt === '5G') return 5;
+            if (nt === '3G') return 100;
+            if (nt === '2G') return 300;
+            if (nt === '1G') return 500;
+            return 0;
+        }
         function updateNetStats() {
             window._skipAutoFill = false;
             loadNetLinks();
@@ -3001,11 +3011,14 @@
                 }
             }
             if (link) {
-                lastMeasuredLatency = link.rtt;
-                lastRtt = link.rtt;
-                document.getElementById('netDelayVal').textContent = link.rtt.toFixed(1) + 'ms';
+                var extra = netTypeExtraDelay();
+                var rtt = link.rtt + extra;
+                var ratio = link.rtt > 0 ? rtt / link.rtt : 1;
+                lastMeasuredLatency = rtt;
+                lastRtt = rtt;
+                document.getElementById('netDelayVal').textContent = rtt.toFixed(1) + 'ms';
                 document.getElementById('netLossVal').textContent = link.loss.toFixed(2) + '%';
-                document.getElementById('netJitterVal').textContent = link.jitter.toFixed(2);
+                document.getElementById('netJitterVal').textContent = (link.jitter * ratio).toFixed(2);
                 document.getElementById('netTimeVal').textContent = ts;
             } else {
                 lastMeasuredLatency = 0;
@@ -3108,7 +3121,7 @@
         }
         var clientCityOptions = CN_CLIENT_CITY_OPTIONS.slice();
         var ispOptions = CN_ISP_OPTIONS.slice();
-        var netTypeOptions = ['WiFi','4G','5G','3G','2G'];
+        var netTypeOptions = ['4G','5G','WiFi','3G','2G','1G'];
         var genericPickerCallback = null;
         var genericSelectedIdx = 0;
         // ==================== 原生滚轮选择器（对齐 QNET 2.1.5 PickerDialog） ====================
