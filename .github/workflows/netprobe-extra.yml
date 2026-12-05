@@ -39,7 +39,7 @@ jobs:
       - name: fill-isp
         if: ${{ github.event.inputs.task == 'isp' || github.event.inputs.task == 'all' }}
         working-directory: tools
-        run: python fill_isp.py
+        run: python fill_isp.py --missing
       - name: Commit data
         run: |
           git config user.name "qxnet-bot"

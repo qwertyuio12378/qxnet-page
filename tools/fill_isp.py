@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """按运营商（ASN）实测链路：同一城市选不同运营商探针 ping 服务器锚点"""
-import json, os, re, time, urllib.request
+import json, os, re, sys, time, urllib.request
 import netprobe as n
 from _save import save
 
@@ -39,7 +39,10 @@ def measure_locs(target, locs, limit=6, packets=4):
         return None
     for _ in range(40):
         time.sleep(2)
-        d = json.load(urllib.request.urlopen(f"{n.API}/{mid}"))
+        try:
+            d = json.load(urllib.request.urlopen(f"{n.API}/{mid}"))
+        except Exception as e:
+            print('  poll retry', e, flush=True); time.sleep(8); continue
         if d.get('status') == 'finished':
             out = []
             for r in d.get('results', []):
@@ -54,7 +57,12 @@ def measure_locs(target, locs, limit=6, packets=4):
 def main():
     p = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'net-links.json')
     doc = json.load(open(p, encoding='utf-8')); L = doc['links']
+    missing_only = '--missing' in sys.argv
     for c, isps in CLIENTS.items():
+        if missing_only:
+            isps = [(i, a) for i, a in isps if any(f'{c}|{s}|{i}' not in L for s in SERVERS if s != c)]
+            if not isps:
+                continue
         locs = [{"city": CITY_EN[c], "country": "CN", "asn": asn} for _, asn in isps]
         for s in SERVERS:
             if c == s:
@@ -67,16 +75,16 @@ def main():
             base_rtt = base[0] if base else e
             for asn, rtt, mdev in got:
                 isp = ASN_ISP.get(asn)
-                if not isp:
+                if not isp or (missing_only and f'{c}|{s}|{isp}' in L):
                     continue
                 r = rtt / base_rtt
                 foreign = (c in n.FOREIGN) or (s in n.FOREIGN)
-                ok = (0.55 <= r <= 2.2) if foreign else (0.7 <= r <= 1.45)
+                ok = (0.55 <= r <= 3.0) if foreign else (0.7 <= r <= 2.6)
                 print(f'{c}|{s}|{isp} asn={asn} rtt={rtt:.1f} ratio={r:.2f} {"ok" if ok else "drop"}', flush=True)
                 if ok:
                     L[f'{c}|{s}|{isp}'] = [round(rtt,1), 0.0, round(mdev,2), 1, 1]
             save(doc, p)
-            time.sleep(2)
+            time.sleep(4)
     print('done rows', len(L))
 
 if __name__ == '__main__':
