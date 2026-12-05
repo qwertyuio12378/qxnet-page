@@ -2371,7 +2371,7 @@
                 if (presetScenes[name].netProfile) {
                     cfg.net_profile = presetScenes[name].netProfile;
                 }
-                var tType = presetScenes[name].netProfile ? '场景模板' : '自定义模板';
+                var tType = presetScenes[name].netProfile ? (needsGlobalScene(presetScenes[name].netProfile) ? '场景模板(全球)' : '场景模板') : '自定义模板';
                 customScenes.push({
                     name: name,
                     desc: presetScenes[name].desc,
@@ -2799,7 +2799,7 @@
                 d.onclick = function() {
                     document.getElementById('templateTypeVal').value = name;
                     document.getElementById('templateTypeLabel').textContent = name + ' ›';
-                    switchTemplateMode();
+                    switchTemplateMode(true);
                     hideParamSheet();
                 };
                 box.appendChild(d);
@@ -2811,34 +2811,61 @@
         function globalIspsFor(city) {
             return GLOBAL_ISP_MAP[city] || ['本地运营商', '国际运营商'];
         }
-        function refreshGlobalIsp(city) {
+        function refreshGlobalIsp(city, force) {
             var list = globalIspsFor(city);
             ispOptions = list.slice();
             var cur = document.getElementById('ispLabel').textContent.replace(' \u203a', '');
-            if (list.indexOf(cur) < 0) document.getElementById('ispLabel').textContent = list[0] + ' \u203a';
+            if ((force || !cur) && list.indexOf(cur) < 0) document.getElementById('ispLabel').textContent = list[0] + ' \u203a';
         }
-        function switchTemplateMode() {
+        function needsGlobalScene(np) {
+            if (!np) return false;
+            var sv = netCityName(np.server || '');
+            var cl = netCityName(np.client || '');
+            if (sv && CN_SERVER_CITY_OPTIONS.indexOf(sv) < 0) return true;
+            if (cl) {
+                var hit = false;
+                for (var i = 0; i < CN_CLIENT_CITY_OPTIONS.length; i++) {
+                    if (netCityName(CN_CLIENT_CITY_OPTIONS[i]) === cl) { hit = true; break; }
+                }
+                if (!hit) return true;
+            }
+            if (np.isp && CN_ISP_OPTIONS.indexOf(np.isp) < 0) return true;
+            return false;
+        }
+        function switchTemplateMode(resetScope) {
             var t = document.getElementById('templateTypeVal').value;
             var isScene = isSceneType(t);
             var isGlobal = (t === '场景模板(全球)');
             document.getElementById('sceneModeBlock').style.display = isScene ? 'block' : 'none';
             document.getElementById('customModeBlock').style.display = isScene ? 'none' : 'block';
+            var sLbl = document.getElementById('serverCityLabel');
+            var cLbl = document.getElementById('clientCityLabel');
             if (isGlobal) {
                 serverCityOptions = GLOBAL_CITY_OPTIONS.slice();
                 clientCityOptions = GLOBAL_CITY_OPTIONS.slice();
-                var sLbl = document.getElementById('serverCityLabel');
-                var cLbl = document.getElementById('clientCityLabel');
-                if (GLOBAL_CITY_OPTIONS.indexOf(netCityName(sLbl.textContent)) < 0) sLbl.textContent = '东京 \u203a';
-                if (GLOBAL_CITY_OPTIONS.indexOf(netCityName(cLbl.textContent)) < 0) {
-                    cLbl.textContent = '新加坡 \u203a';
-                    locatedClientCity = '新加坡';
+                if (resetScope) {
+                    if (GLOBAL_CITY_OPTIONS.indexOf(netCityName(sLbl.textContent)) < 0) sLbl.textContent = '东京 \u203a';
+                    if (GLOBAL_CITY_OPTIONS.indexOf(netCityName(cLbl.textContent)) < 0) {
+                        cLbl.textContent = '新加坡 \u203a';
+                        locatedClientCity = '新加坡';
+                    }
                 }
-                refreshGlobalIsp(netCityName(cLbl.textContent) || '新加坡');
+                var curC = netCityName(cLbl.textContent);
+                if (GLOBAL_CITY_OPTIONS.indexOf(curC) < 0) curC = '新加坡';
+                refreshGlobalIsp(curC, !!resetScope);
             } else {
                 serverCityOptions = CN_SERVER_CITY_OPTIONS.slice();
                 clientCityOptions = CN_CLIENT_CITY_OPTIONS.slice();
                 ispOptions = CN_ISP_OPTIONS.slice();
-                if (CN_ISP_OPTIONS.indexOf(document.getElementById('ispLabel').textContent.replace(' \u203a', '')) < 0) {
+                if (resetScope) {
+                    if (CN_SERVER_CITY_OPTIONS.indexOf(netCityName(sLbl.textContent)) < 0) sLbl.textContent = '上海 \u203a';
+                    var inCn = false, cn = netCityName(cLbl.textContent);
+                    for (var ci = 0; ci < CN_CLIENT_CITY_OPTIONS.length; ci++) {
+                        if (netCityName(CN_CLIENT_CITY_OPTIONS[ci]) === cn) { inCn = true; break; }
+                    }
+                    if (!inCn) { cLbl.textContent = '北京市 \u203a'; locatedClientCity = '北京市'; }
+                }
+                if (resetScope && CN_ISP_OPTIONS.indexOf(document.getElementById('ispLabel').textContent.replace(' \u203a', '')) < 0) {
                     document.getElementById('ispLabel').textContent = '中国移动 \u203a';
                 }
             }
@@ -3104,8 +3131,8 @@
             hideWeakScenePicker();
         }
 
-        var CN_SERVER_CITY_OPTIONS = ['上海','北京','广州','深圳','成都','杭州','武汉','西安','重庆','香港','首尔','东京','新加坡','纽约','洛杉矶','伦敦','巴黎','悉尼'];
-        var CN_CLIENT_CITY_OPTIONS = ['自动定位','北京市','上海市','广州市','深圳市','成都市','杭州市','武汉市','西安市','重庆市','南京市','天津市','苏州市','长沙市','郑州市','南宁市','青岛市','沈阳市','乌鲁木齐市','香港','首尔','东京','新加坡','纽约','洛杉矶','伦敦','巴黎','悉尼'];
+        var CN_SERVER_CITY_OPTIONS = ['上海','北京','广州','深圳','成都','杭州','武汉','西安','重庆'];
+        var CN_CLIENT_CITY_OPTIONS = ['自动定位','北京市','上海市','广州市','深圳市','成都市','杭州市','武汉市','西安市','重庆市','南京市','天津市','苏州市','长沙市','郑州市','南宁市','青岛市','沈阳市','乌鲁木齐市'];
         var CN_ISP_OPTIONS = ['中国电信','中国联通','中国移动','中国广电'];
         var GLOBAL_CITY_OPTIONS = ['香港','首尔','东京','新加坡','纽约','洛杉矶','伦敦','巴黎','悉尼'];
         var GLOBAL_ISP_MAP = {
@@ -3134,7 +3161,7 @@
                 el.textContent = name + ' ›';
                 try { localStorage.setItem('qxnet_client_city', name); } catch (e) {}
             }
-            if (document.getElementById('templateTypeVal').value === '场景模板(全球)') refreshGlobalIsp(name);
+            if (document.getElementById('templateTypeVal').value === '场景模板(全球)') refreshGlobalIsp(name, true);
             updateNetStats();
         }
         var clientCityOptions = CN_CLIENT_CITY_OPTIONS.slice();
