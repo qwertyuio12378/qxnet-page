@@ -4,9 +4,13 @@ on:
   workflow_dispatch:
     inputs:
       task:
-        description: 'fill5 / fill6 / all'
+        description: 'fill5 / fill6 / all / isp / isp_rev'
         required: true
         default: 'all'
+      cities:
+        description: '仅 isp_rev 使用，逗号分隔城市，如 西安,南京'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -43,9 +47,10 @@ jobs:
       - name: fill-isp-rev
         if: ${{ github.event.inputs.task == 'isp_rev' }}
         working-directory: tools
+        env:
+          CITIES: ${{ github.event.inputs.cities }}
         run: |
-          python fill_isp.py --missing --cities=西安,南京 || true
-          python fill_isp_rev.py
+          if [ -n "$CITIES" ]; then python fill_isp_rev.py --cities="$CITIES"; else python fill_isp_rev.py; fi
       - name: Commit data
         run: |
           git config user.name "qxnet-bot"

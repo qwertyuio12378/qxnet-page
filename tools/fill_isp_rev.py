@@ -32,11 +32,13 @@ def measure(target, locs, limit=18, packets=4):
     req = urllib.request.Request(n.API, data=json.dumps(body).encode(),
                                  headers={"Content-Type": "application/json"})
     mid = None
-    for _ in range(6):
+    for _ in range(10):
         try:
             mid = json.load(urllib.request.urlopen(req))['id']; break
         except Exception as e:
-            print('  post retry', e, flush=True); time.sleep(8)
+            code = getattr(e, 'code', 0)
+            wait = 180 if code == 429 else 10
+            print('  post retry', e, 'wait', wait, flush=True); time.sleep(wait)
     if not mid:
         return {}
     for _ in range(70):
@@ -48,7 +50,7 @@ def measure(target, locs, limit=18, packets=4):
         if d.get('status') == 'finished':
             out = {}
             for r in d.get('results', []):
-                loc = r.get('probe', {}).get('location', {})
+                loc = r.get('probe', {}) or {}
                 city = loc.get('city')
                 raw = r.get('result', {}).get('rawOutput', '')
                 mm = re.search(r'min/avg/max/(?:mdev|stddev)\s*=\s*[\d.]+/([\d.]+)/([\d.]+)/([\d.]+)', raw)
@@ -75,6 +77,8 @@ def main():
         if only and c not in only:
             continue
         for isp, ip in isps.items():
+            if all(f'{c}|{s}|{isp}' in L for s in SERVER_EN if s != c and s not in ('香港','首尔','东京','新加坡','纽约','洛杉矶','伦敦','巴黎','悉尼')):
+                continue
             got = measure(ip, locs)
             if not got:
                 print('fail', c, isp, flush=True); continue
@@ -83,13 +87,13 @@ def main():
                 if not s or s == c:
                     continue
                 key = f'{c}|{s}|{isp}'
+                if s in ('香港','首尔','东京','新加坡','纽约','洛杉矶','伦敦','巴黎','悉尼'):
+                    continue  # 跨境反向路由不对称，只补国内
                 base = L.get(f'{c}|{s}')
                 if not base:
                     print('  nobase', key); continue
                 r = avg / base[0]
-                foreign = (s in n.FOREIGN) or (c in n.FOREIGN)
-                lo, hi = (0.5, 2.6) if foreign else (0.7, 2.0)
-                ok = lo <= r <= hi
+                ok = 0.75 <= r <= 1.6
                 print(f'{key} rtt={avg:.1f} ratio={r:.2f} {"ok" if ok else "drop"}', flush=True)
                 if ok:
                     L[key] = [round(avg, 1), 0.0, round(min(mdev, avg*0.08), 2), 1, 1]
