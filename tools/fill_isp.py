@@ -8,11 +8,16 @@ from _save import save
 # 客户端城市 -> [(运营商, ASN)]
 CLIENTS = {
  '北京': [('中国电信', 4811), ('中国联通', 4808), ('中国移动', 56041)],
- '上海': [('中国电信', 4812), ('中国联通', 4837)],
- '广州': [('中国电信', 4134), ('中国移动', 56040)],
+ '上海': [('中国电信', 4812), ('中国联通', 4837), ('中国联通', 17621), ('中国电信', 23724)],
+ '广州': [('中国移动', 56040)],
  '长沙': [('中国联通', 4837), ('中国移动', 56047)],
+ '成都': [('中国移动', 9808)],
+ '重庆': [('中国电信', 4134)],
+ '武汉': [('中国联通', 4837), ('中国移动', 9808)],
+ '郑州': [('中国移动', 24445)],
 }
-CITY_EN = {'北京': 'Beijing', '上海': 'Shanghai', '广州': 'Guangzhou', '长沙': 'Changsha'}
+CITY_EN = {'北京': 'Beijing', '上海': 'Shanghai', '广州': 'Guangzhou', '长沙': 'Changsha',
+           '成都': 'Chengdu', '重庆': 'Chongqing', '武汉': 'Wuhan', '郑州': 'Zhengzhou'}
 SERVERS = ['上海','北京','广州','深圳','成都','杭州','武汉','西安','重庆','香港',
            '首尔','东京','新加坡','纽约','洛杉矶','伦敦','巴黎','悉尼']
 ASN_ISP = {}
@@ -66,7 +71,7 @@ def main():
                     continue
                 r = rtt / base_rtt
                 foreign = (c in n.FOREIGN) or (s in n.FOREIGN)
-                ok = (0.45 <= r <= 2.2) if foreign else (0.6 <= r <= 1.7)
+                ok = (0.55 <= r <= 2.2) if foreign else (0.7 <= r <= 1.45)
                 print(f'{c}|{s}|{isp} asn={asn} rtt={rtt:.1f} ratio={r:.2f} {"ok" if ok else "drop"}', flush=True)
                 if ok:
                     L[f'{c}|{s}|{isp}'] = [round(rtt,1), 0.0, round(mdev,2), 1, 1]
