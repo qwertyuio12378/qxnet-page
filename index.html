@@ -2786,18 +2786,18 @@
                     var clGlobal = GLOBAL_CITY_OPTIONS.indexOf(cl) >= 0;
                     crossBorder = (svCn && clGlobal) || (svGlobal && clCn);
                 }
-                var globalOptions = crossBorder ? GLOBAL_CROSS_BORDER_CITY_OPTIONS : GLOBAL_CITY_OPTIONS;
+                var globalOptions = crossBorder ? GLOBAL_CROSS_BORDER_SERVER_OPTIONS : GLOBAL_CITY_OPTIONS;
                 serverCityOptions = globalOptions.slice();
-                clientCityOptions = globalOptions.slice();
+                clientCityOptions = GLOBAL_CITY_OPTIONS.slice();
                 if (resetScope) {
                     if (globalOptions.indexOf(netCityName(sLbl.textContent)) < 0) sLbl.textContent = '东京 \u203a';
-                    if (globalOptions.indexOf(netCityName(cLbl.textContent)) < 0) {
+                    if (GLOBAL_CITY_OPTIONS.indexOf(netCityName(cLbl.textContent)) < 0) {
                         cLbl.textContent = '新加坡 \u203a';
                         locatedClientCity = '新加坡';
                     }
                 }
                 var curC = netCityName(cLbl.textContent);
-                if (globalOptions.indexOf(curC) < 0) curC = '新加坡';
+                if (GLOBAL_CITY_OPTIONS.indexOf(curC) < 0) curC = '新加坡';
                 refreshGlobalIsp(curC, !!resetScope);
             } else {
                 serverCityOptions = CN_SERVER_CITY_OPTIONS.slice();
@@ -3101,7 +3101,7 @@
         var CN_CLIENT_CITY_OPTIONS = ['自动定位','北京市','上海市','广州市','深圳市','成都市','杭州市','武汉市','西安市','重庆市','南京市','天津市','苏州市','长沙市','郑州市','南宁市','青岛市','沈阳市','乌鲁木齐市'];
         var CN_ISP_OPTIONS = ['中国电信','中国联通','中国移动','中国广电'];
         var GLOBAL_CITY_OPTIONS = ['香港','首尔','东京','新加坡','纽约','洛杉矶','伦敦','巴黎','悉尼'];
-        var GLOBAL_CROSS_BORDER_CITY_OPTIONS = ['上海','北京','广州','深圳'].concat(GLOBAL_CITY_OPTIONS);
+        var GLOBAL_CROSS_BORDER_SERVER_OPTIONS = ['上海','北京','广州','深圳'].concat(GLOBAL_CITY_OPTIONS);
         var GLOBAL_ISP_MAP = {
             '北京': CN_ISP_OPTIONS.slice(),
             '上海': CN_ISP_OPTIONS.slice(),
