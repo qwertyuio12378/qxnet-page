@@ -37,7 +37,7 @@ def main():
         ok = (best < 12) if c == s else (0.45 <= r <= 1.9)
         if ok:
             L[f'{c}|{s}'] = [round(best,1), 0.0, 0.0, len(vals), 1]
-            json.dump(doc, open(p,'w',encoding='utf-8'), ensure_ascii=False, separators=(',',':'))
+            from _save import save as _s; _s(doc, p)
         time.sleep(3)
     print('done', len(L))
 

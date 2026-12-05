@@ -43,7 +43,7 @@ def main():
             L[f'{c}|{s}'] = [round(b[0],1), round(b[1],1), round(b[2],2), len(good), 1]
             add += 1
         print(s, anchor, 'miss', len(miss), 'add', add, 'total', len(L), flush=True)
-        json.dump(doc, open(p, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+        from _save import save as _s; _s(doc, p)
         time.sleep(2)
     print('done total', len(L))
 

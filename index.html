@@ -2953,8 +2953,14 @@
             var c = netCityName(document.getElementById('clientCityLabel').textContent);
             if (!c) c = locatedClientCity || '';
             var link = netLinkOf(c, s);
-            var d = new Date();
-            var ts = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0') + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+            var ts = '--';
+            if (NET_LINKS_UPDATED) {
+                var u = new Date(NET_LINKS_UPDATED);
+                if (!isNaN(u.getTime())) {
+                    var p2 = function (x) { return String(x).padStart(2, '0'); };
+                    ts = u.getFullYear() + '-' + p2(u.getMonth() + 1) + '-' + p2(u.getDate()) + ' ' + p2(u.getHours()) + ':' + p2(u.getMinutes());
+                }
+            }
             if (link) {
                 lastMeasuredLatency = link.rtt;
                 lastRtt = link.rtt;

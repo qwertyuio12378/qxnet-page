@@ -37,7 +37,7 @@ def main():
             print(f'{c}|{server} min={best:.1f} ratio={r:.2f} n={len(vals)}', flush=True)
             if 0.45 <= r <= 1.9:
                 L[f'{c}|{server}'] = [round(best,1), 0.0, round(vals[-1]-best,2) if len(vals)>1 else 0.0, len(vals), 1]
-                json.dump(doc, open(p,'w',encoding='utf-8'), ensure_ascii=False, separators=(',',':'))
+                from _save import save as _s; _s(doc, p)
             time.sleep(4)
 
     for c, s in DOMESTIC:
@@ -53,7 +53,7 @@ def main():
         print(f'{c}|{s} min={best:.1f} ratio={r:.2f}', flush=True)
         if (0.5 <= r <= 1.8) if (c != s) else (best < 12):
             L[f'{c}|{s}'] = [round(best,1), 0.0, round(vals[-1]-best,2) if len(vals)>1 else 0.0, len(vals), 1]
-            json.dump(doc, open(p,'w',encoding='utf-8'), ensure_ascii=False, separators=(',',':'))
+            from _save import save as _s; _s(doc, p)
         time.sleep(4)
     print('done', len(L))
 

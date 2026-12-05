@@ -33,7 +33,7 @@ def main():
             print('self', city, round(b[0],1), flush=True)
         else:
             print('self fail', city, [(round(a,1),b) for a,b,_ in vals], flush=True)
-        json.dump(doc, open(p,'w',encoding='utf-8'), ensure_ascii=False, separators=(',',':'))
+        from _save import save as _s; _s(doc, p)
         time.sleep(1)
 
     # 2) 杭州当服务器的国内缺口：用杭州探针 ping 各客户端锚点
@@ -57,7 +57,7 @@ def main():
             else:
                 print('skip', c+'|杭州', [(round(a,1),b) for a,b,_ in vv], flush=True)
             time.sleep(1)
-        json.dump(doc, open(p,'w',encoding='utf-8'), ensure_ascii=False, separators=(',',':'))
+        from _save import save as _s; _s(doc, p)
 
     # 3) 少量国内缺口
     LAST = [
@@ -80,7 +80,7 @@ def main():
             print('add', c+'|'+s, round(b[0],1), flush=True)
         else:
             print('skip', c+'|'+s, [(round(a,1),b) for a,b,_ in vv], flush=True)
-        json.dump(doc, open(p,'w',encoding='utf-8'), ensure_ascii=False, separators=(',',':'))
+        from _save import save as _s; _s(doc, p)
         time.sleep(1)
     print('done', len(L))
 
