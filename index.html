@@ -2932,9 +2932,15 @@
             } catch (e) { NET_LINKS_LOADING = false; NET_LINKS_LIVE = {}; }
         }
 
-        function netLinkOf(clientCity, serverCity) {
+        function netLinkOf(clientCity, serverCity, isp) {
             var s = netCityName(serverCity);
             var c = netCityName(clientCity) || s;
+            if (isp) {
+                var liveIsp = NET_LINKS_LIVE && NET_LINKS_LIVE[c + '|' + s + '|' + isp];
+                var rowIsp = NET_LINKS[c + '|' + s + '|' + isp];
+                var hitIsp = liveIsp || rowIsp;
+                if (hitIsp) return { from: c, to: s, rtt: hitIsp[0], loss: hitIsp[1], jitter: hitIsp[2], measured: true, n: hitIsp[3], isp: isp };
+            }
             var live = NET_LINKS_LIVE && NET_LINKS_LIVE[c + '|' + s];
             if (live) return { from: c, to: s, rtt: live[0], loss: live[1], jitter: live[2], measured: true, n: live[3] };
             var row = NET_LINKS[c + '|' + s];
@@ -2952,7 +2958,8 @@
             var s = netCityName(document.getElementById('serverCityLabel').textContent);
             var c = netCityName(document.getElementById('clientCityLabel').textContent);
             if (!c) c = locatedClientCity || '';
-            var link = netLinkOf(c, s);
+            var isp = document.getElementById('ispLabel').textContent.replace(' \u203a', '');
+            var link = netLinkOf(c, s, isp);
             var ts = '--';
             if (NET_LINKS_UPDATED) {
                 var u = new Date(NET_LINKS_UPDATED);
