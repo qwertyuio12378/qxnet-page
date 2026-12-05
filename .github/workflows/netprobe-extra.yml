@@ -36,6 +36,10 @@ jobs:
         if: ${{ github.event.inputs.task == 'fill7' || github.event.inputs.task == 'all' }}
         working-directory: tools
         run: python fill7.py
+      - name: fill-isp
+        if: ${{ github.event.inputs.task == 'isp' || github.event.inputs.task == 'all' }}
+        working-directory: tools
+        run: python fill_isp.py
       - name: Commit data
         run: |
           git config user.name "qxnet-bot"
