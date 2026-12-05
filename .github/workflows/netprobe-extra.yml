@@ -51,6 +51,12 @@ jobs:
           CITIES: ${{ github.event.inputs.cities }}
         run: |
           if [ -n "$CITIES" ]; then python fill_isp_rev.py --cities="$CITIES"; python fill_isp_rev2.py --cities="$CITIES"; else python fill_isp_rev.py; python fill_isp_rev2.py; fi
+      - name: fill-isp-gap
+        if: ${{ github.event.inputs.task == 'isp_gap' }}
+        working-directory: tools
+        env:
+          CITIES: ${{ github.event.inputs.cities }}
+        run: python fill_isp_rev2.py --cities="$CITIES"
       - name: Commit data
         run: |
           git config user.name "qxnet-bot"
