@@ -1047,16 +1047,16 @@
             '新疆地区网络模拟': {
                 sub: '新疆乌鲁木齐',
                 desc: '由于新疆地区距离上海的物理距离较远，所以网络延迟也比较高，可以模拟这部分用户的网络环境',
-                netProfile: {server: '上海', client: '乌鲁木齐', isp: '中国电信', netType: '4G'},
+                netProfile: {server: '上海', client: '乌鲁木齐市', isp: '中国电信', netType: '4G'},
                 config: { out_delay: 300, in_delay: 300, out_rate: 3, in_rate: 3 }
             },
             '全球弱网络模拟': {
                 sub: '韩国 - 首尔 (SKT/WiFi)',
                 desc: '模拟海外用户出国后仍需要连接国内服务，出现网络延迟和丢包',
-                netProfile: {server: '首尔', client: '北京市', isp: '韩国SKT', netType: 'WiFi'},
+                netProfile: {server: '上海', client: '首尔', isp: 'SK Telecom', netType: 'WiFi'},
                 config: { out_delay: 500, in_delay: 500, out_rate: 10, in_rate: 10 }
             },
-            '视频频标准': {
+            '视频标准': {
                 sub: '高清视频标准',
                 desc: '能够持续播放高清视频的最低网络标准',
                 config: { out_bandwidth: 500, in_bandwidth: 2000, out_delay: 100, in_delay: 100 }
@@ -1094,13 +1094,13 @@
             '跨境欧美网络': {
                 sub: '北京 - 洛杉矶',
                 desc: '模拟出海用户连接国内服务，高延迟约200ms',
-                netProfile: {server: '洛杉矶', client: '北京市', isp: '中国电信', netType: '4G'},
+                netProfile: {server: '洛杉矶', client: '北京', isp: '中国电信', netType: '4G'},
                 config: { out_delay: 200, in_delay: 200, out_rate: 5, in_rate: 5, out_loss: 2, in_loss: 2 }
             },
             '跨境东南亚': {
                 sub: '北京 - 新加坡',
                 desc: '模拟东南亚用户访问国内服务，延迟约120ms',
-                netProfile: {server: '新加坡', client: '北京市', isp: '中国电信', netType: '4G'},
+                netProfile: {server: '新加坡', client: '北京', isp: '中国电信', netType: '4G'},
                 config: { out_delay: 120, in_delay: 120, out_loss: 1, in_loss: 1 }
             },
             '卫星网络': {
@@ -1166,13 +1166,13 @@
             '跨运营商延迟': {
                 sub: '电信 - 联通互联',
                 desc: '跨运营商互联互通瓶颈，延迟高、偶发丢包',
-                netProfile: {server: '上海', client: '北京市', isp: '中国电信→中国联通', netType: '4G'},
+                netProfile: {server: '上海', client: '北京市', isp: '中国联通', netType: '4G'},
                 config: { out_delay: 180, in_delay: 180, out_loss: 3, in_loss: 3 }
             },
             '海外回国网络': {
                 sub: '海外 - 北京',
                 desc: '海外用户访问国内服务，高延迟、丢包率较高',
-                netProfile: {server: '法兰克福', client: '北京市', isp: '德国电信', netType: 'WiFi'},
+                netProfile: {server: '北京', client: '伦敦', isp: 'Vodafone', netType: 'WiFi'},
                 config: { out_delay: 280, in_delay: 280, out_rate: 20, in_rate: 20, out_loss: 8, in_loss: 8 }
             }
         };
@@ -1187,7 +1187,7 @@
             '高铁移动场景', '地铁场景', '弱网语音通话', '晚高峰拥塞',
             '热点共享弱网', '信号盲区', '弱网页游加载', '弱网图片加载',
             '跨运营商延迟', '海外回国网络',
-            '视频频标准', 'UDP协议不可用'
+            '视频标准', 'UDP协议不可用'
         ];
 
         // ==================== 随机生成函数 ====================
@@ -3074,8 +3074,10 @@
         var CN_SERVER_CITY_OPTIONS = ['上海','北京','广州','深圳','成都','杭州','武汉','西安','重庆'];
         var CN_CLIENT_CITY_OPTIONS = ['自动定位','北京市','上海市','广州市','深圳市','成都市','杭州市','武汉市','西安市','重庆市','南京市','天津市','苏州市','长沙市','郑州市','南宁市','青岛市','沈阳市','乌鲁木齐市'];
         var CN_ISP_OPTIONS = ['中国电信','中国联通','中国移动','中国广电'];
-        var GLOBAL_CITY_OPTIONS = ['香港','首尔','东京','新加坡','纽约','洛杉矶','伦敦','巴黎','悉尼'];
+        var GLOBAL_CITY_OPTIONS = ['北京','上海','香港','首尔','东京','新加坡','纽约','洛杉矶','伦敦','巴黎','悉尼'];
         var GLOBAL_ISP_MAP = {
+            '北京': CN_ISP_OPTIONS.slice(),
+            '上海': CN_ISP_OPTIONS.slice(),
             '香港': ['PCCW', 'HKBN', 'HGC'],
             '首尔': ['KT', 'SK Telecom', 'LG U+'],
             '东京': ['NTT', 'KDDI', 'BIGLOBE'],
