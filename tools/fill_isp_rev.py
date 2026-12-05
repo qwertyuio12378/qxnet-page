@@ -32,16 +32,16 @@ def measure(target, locs, limit=18, packets=4):
     req = urllib.request.Request(n.API, data=json.dumps(body).encode(),
                                  headers={"Content-Type": "application/json"})
     mid = None
-    for _ in range(10):
+    for _ in range(4):
         try:
             mid = json.load(urllib.request.urlopen(req))['id']; break
         except Exception as e:
             code = getattr(e, 'code', 0)
-            wait = 180 if code == 429 else 10
+            wait = 60 if code == 429 else 8
             print('  post retry', e, 'wait', wait, flush=True); time.sleep(wait)
     if not mid:
         return {}
-    for _ in range(70):
+    for _ in range(45):
         time.sleep(2)
         try:
             d = json.load(urllib.request.urlopen(f"{n.API}/{mid}"))
