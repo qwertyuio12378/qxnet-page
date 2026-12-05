@@ -50,7 +50,7 @@ jobs:
         env:
           CITIES: ${{ github.event.inputs.cities }}
         run: |
-          if [ -n "$CITIES" ]; then python fill_isp_rev.py --cities="$CITIES"; else python fill_isp_rev.py; fi
+          if [ -n "$CITIES" ]; then python fill_isp_rev.py --cities="$CITIES"; python fill_isp_rev2.py --cities="$CITIES"; else python fill_isp_rev.py; python fill_isp_rev2.py; fi
       - name: Commit data
         run: |
           git config user.name "qxnet-bot"
