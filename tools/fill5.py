@@ -57,7 +57,7 @@ def main():
                 print('  fail', c, flush=True); continue
             vals = sorted(x[0] for x in got if x[0] < 900)
             if not vals:
-                print('  noresp', c, [(round(a,1)) for a in got[:3]], flush=True); continue
+                print('  noresp', c, [round(a[0],1) for a in got[:3]], flush=True); continue
             best = vals[0]
             r = best / e
             print(f'  {c}|{server} min={best:.1f} ratio={r:.2f} n={len(vals)}', flush=True)
