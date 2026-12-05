@@ -1603,9 +1603,25 @@
                             if (!_runFlag) { showToast('弱网未启动，请在工作台点击启动'); break; }
                             if (window._isClosed && window._openScene) {
                                 try { var _dbg2 = 'SW_BACK open=' + window._openScene.name + ' t=' + Date.now(); console.log(_dbg2); callNativeApi({api:'dbg_sw', msg:_dbg2}); } catch(e) {}
-                                // 当前在关闭模板上，切回开启模板
+                                // 当前在关闭模板上，按“开启参数”切回指定模板；未配置则回退到关闭前场景
                                 window._isClosed = false;
                                 var _backScene = window._openScene;
+                                var _openName = '';
+                                if (_backScene.config && _backScene.config.open_template) {
+                                    _openName = _backScene.config.open_template;
+                                }
+                                if (!_openName && selectedScene && selectedScene.config && selectedScene.config.open_template) {
+                                    _openName = selectedScene.config.open_template;
+                                }
+                                if (_openName) {
+                                    for (var _oi = 0; _oi < customScenes.length; _oi++) {
+                                        var _os = customScenes[_oi];
+                                        if (_os.name === _openName && _os.name !== (selectedScene && selectedScene.name)) {
+                                            _backScene = _os;
+                                            break;
+                                        }
+                                    }
+                                }
                                 window._openScene = null;
                                 selectScene(_backScene);
                                 callNativeApi({ api: 'set_close_template', name: (_backScene.config && _backScene.config.close_template) || '' });
