@@ -1,0 +1,43 @@
+name: netprobe-extra
+
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        description: 'fill5 / fill6 / all'
+        required: true
+        default: 'all'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: netprobe
+  cancel-in-progress: false
+
+jobs:
+  extra:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: fill5
+        if: ${{ github.event.inputs.task == 'fill5' || github.event.inputs.task == 'all' }}
+        working-directory: tools
+        run: python fill5.py
+      - name: fill6
+        if: ${{ github.event.inputs.task == 'fill6' || github.event.inputs.task == 'all' }}
+        working-directory: tools
+        run: python fill6.py
+      - name: Commit data
+        run: |
+          git config user.name "qxnet-bot"
+          git config user.email "bot@qxnet.cc"
+          git add net-links.json
+          if git diff --staged --quiet; then echo "no change"; else
+            git commit -m "chore(netprobe): 多探针最优路径补测 $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push
+          fi
