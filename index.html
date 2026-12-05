@@ -404,7 +404,7 @@
         <div class="qs-left"><div class="qs-label">客户端</div><div class="qs-sub">选择客户端所在地</div></div>
         <span class="qs-value" id="clientCityLabel">定位中... ›</span>
        </div>
-       <div class="qs-row" onclick="showGenericPicker('isp', '运营商', ispOptions, document.getElementById('ispLabel').textContent.replace(' ›', ''), function(name){ document.getElementById('ispLabel').textContent = name + ' ›'; if (name === '中国广电') showToast('中国广电与移动共建共享，数值同移动'); updateNetStats(); })">
+       <div class="qs-row" onclick="showGenericPicker('isp', '运营商', ispOptions, document.getElementById('ispLabel').textContent.replace(' ›', ''), function(name){ document.getElementById('ispLabel').textContent = name + ' ›'; updateNetStats(); })">
         <div class="qs-left"><div class="qs-label">运营商</div><div class="qs-sub">选择网络运营商</div></div>
         <span class="qs-value" id="ispLabel">中国移动 ›</span>
        </div>
