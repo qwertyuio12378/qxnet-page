@@ -40,6 +40,12 @@ jobs:
         if: ${{ github.event.inputs.task == 'isp' || github.event.inputs.task == 'all' }}
         working-directory: tools
         run: python fill_isp.py --missing
+      - name: fill-isp-rev
+        if: ${{ github.event.inputs.task == 'isp_rev' }}
+        working-directory: tools
+        run: |
+          python fill_isp.py --missing --cities=西安,南京 || true
+          python fill_isp_rev.py
       - name: Commit data
         run: |
           git config user.name "qxnet-bot"
