@@ -404,7 +404,7 @@
         <div class="qs-left"><div class="qs-label">客户端</div><div class="qs-sub">选择客户端所在地</div></div>
         <span class="qs-value" id="clientCityLabel">定位中... ›</span>
        </div>
-       <div class="qs-row" onclick="showGenericPicker('isp', '运营商', ispOptions, document.getElementById('ispLabel').textContent.replace(' ›', ''), function(name){ document.getElementById('ispLabel').textContent = name + ' ›'; updateNetStats(); })">
+       <div class="qs-row" onclick="showGenericPicker('isp', '运营商', ispOptions, document.getElementById('ispLabel').textContent.replace(' ›', ''), function(name){ document.getElementById('ispLabel').textContent = name + ' ›'; if (name === '中国广电') showToast('中国广电与移动共建共享，数值同移动'); updateNetStats(); })">
         <div class="qs-left"><div class="qs-label">运营商</div><div class="qs-sub">选择网络运营商</div></div>
         <span class="qs-value" id="ispLabel">中国移动 ›</span>
        </div>
@@ -2967,6 +2967,11 @@
                 var rowIsp = NET_LINKS[c + '|' + s + '|' + isp];
                 var hitIsp = liveIsp || rowIsp;
                 if (hitIsp) return { from: c, to: s, rtt: hitIsp[0], loss: hitIsp[1], jitter: hitIsp[2], measured: true, n: hitIsp[3], isp: isp };
+                // 中国广电与移动共建共享，缺广电独立实测时按移动网络口径取数
+                if (isp === '中国广电') {
+                    var mv = (NET_LINKS_LIVE && NET_LINKS_LIVE[c + '|' + s + '|中国移动']) || NET_LINKS[c + '|' + s + '|中国移动'];
+                    if (mv) return { from: c, to: s, rtt: mv[0], loss: mv[1], jitter: mv[2], measured: true, n: mv[3], isp: isp, shared: '中国移动' };
+                }
             }
             var live = NET_LINKS_LIVE && NET_LINKS_LIVE[c + '|' + s];
             if (live) return { from: c, to: s, rtt: live[0], loss: live[1], jitter: live[2], measured: true, n: live[3] };
@@ -3002,6 +3007,13 @@
                 document.getElementById('netLossVal').textContent = link.loss.toFixed(2) + '%';
                 document.getElementById('netJitterVal').textContent = link.jitter.toFixed(2);
                 document.getElementById('netTimeVal').textContent = ts;
+            } else {
+                lastMeasuredLatency = 0;
+                lastRtt = 0;
+                document.getElementById('netDelayVal').textContent = '--';
+                document.getElementById('netLossVal').textContent = '--';
+                document.getElementById('netJitterVal').textContent = '--';
+                document.getElementById('netTimeVal').textContent = '--';
             }
         }
 
