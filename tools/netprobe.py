@@ -185,9 +185,19 @@ DEADLINE = [0.0]
 
 def main():
     DEADLINE[0] = time.time() + 22 * 60
+    path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "net-links.json")
+    # 以现有文件为底：保留运营商明细与未参与本轮拨测的城市，避免定时任务把整表覆盖成纯城市数据
     out = {}
     meta = {}
-    path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "net-links.json")
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            prev_doc = json.load(f)
+        if isinstance(prev_doc.get("links"), dict):
+            out = dict(prev_doc["links"])
+        if isinstance(prev_doc.get("meta"), dict):
+            meta = dict(prev_doc["meta"])
+    except Exception as e:
+        print(f"read existing net-links failed: {e}", flush=True)
     def flush():
         doc = {
             "updated": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"),
