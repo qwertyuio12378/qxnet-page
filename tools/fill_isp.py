@@ -58,7 +58,13 @@ def main():
     p = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'net-links.json')
     doc = json.load(open(p, encoding='utf-8')); L = doc['links']
     missing_only = '--missing' in sys.argv
+    only = None
+    for a in sys.argv:
+        if a.startswith('--cities='):
+            only = a.split('=', 1)[1].split(',')
     for c, isps in CLIENTS.items():
+        if only and c not in only:
+            continue
         if missing_only:
             isps = [(i, a) for i, a in isps if any(f'{c}|{s}|{i}' not in L for s in SERVERS if s != c)]
             if not isps:
