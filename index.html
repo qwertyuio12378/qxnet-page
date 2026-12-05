@@ -2970,7 +2970,7 @@
             return s;
         }
 
-        var NET_LINKS_LIVE = null, NET_LINKS_LOADING = false, NET_LINKS_UPDATED = '';
+        var NET_LINKS_LIVE = null, NET_LINKS_LOADING = false, NET_LINKS_UPDATED = '', NET_LINKS_RETRY = 0;
 
         function loadNetLinks() {
             if (NET_LINKS_LIVE !== null || NET_LINKS_LOADING) return;
@@ -2985,7 +2985,13 @@
                         NET_LINKS_UPDATED = (d && d.updated) ? d.updated : '';
                         try { updateNetStats(); } catch (e) {}
                     })
-                    .catch(function () { NET_LINKS_LOADING = false; NET_LINKS_LIVE = {}; });
+                    .catch(function () {
+                        NET_LINKS_LOADING = false;
+                        if (NET_LINKS_RETRY < 3) {
+                            NET_LINKS_RETRY++;
+                            setTimeout(function () { try { updateNetStats(); } catch (e) {} }, 2000 * NET_LINKS_RETRY);
+                        }
+                    });
             } catch (e) { NET_LINKS_LOADING = false; NET_LINKS_LIVE = {}; }
         }
 
