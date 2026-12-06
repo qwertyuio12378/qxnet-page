@@ -15,7 +15,7 @@ concurrency:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -23,6 +23,8 @@ jobs:
           python-version: '3.11'
       - name: Run city-link probe
         run: python tools/netprobe.py
+      - name: Run operator shard probe
+        run: python tools/netprobe_isp.py
       - name: Commit data
         run: |
           python - <<'CHECK'
