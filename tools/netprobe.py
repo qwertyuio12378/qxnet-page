@@ -62,7 +62,10 @@ ANCHOR = {
 CN_PROBES = ['Shanghai+CN','Beijing+CN','Guangzhou+CN','Shenzhen+CN','Chengdu+CN','Hangzhou+CN',
              'Wuhan+CN','Xi\'an+CN','Chongqing+CN','Nanjing+CN','Changsha+CN','Zhengzhou+CN',
              'Jinan+CN','Qingdao+CN','Wuxi+CN','Nanchang+CN','Guiyang+CN','Guilin+CN','Wuhu+CN',
-             'Dongguan+CN','Taishan+CN']
+             'Dongguan+CN','Taishan+CN','Tianjin+CN','Suzhou+CN','Nanning+CN','Shenyang+CN',
+             'Urumqi+CN','Kunming+CN','Lanzhou+CN','Harbin+CN','Changchun+CN','Shijiazhuang+CN',
+             'Taiyuan+CN','Hohhot+CN','Yinchuan+CN','Xining+CN','Lhasa+CN','Haikou+CN',
+             'Xiamen+CN','Dalian+CN','Hefei+CN','Fuzhou+CN']
 OVERSEAS_PROBES = ['Hong+Kong+HK','Tokyo+JP','Seoul+KR','Singapore+SG','Los+Angeles+US',
                    'New+York+US','London+GB','Paris+FR','Sydney+AU',
                    'Bangkok+TH','Kuala+Lumpur+MY','Dubai+AE','Frankfurt+DE']
@@ -180,6 +183,11 @@ EN2CN = {
     'Chongqing': '重庆', 'Nanjing': '南京', 'Changsha': '长沙', 'Zhengzhou': '郑州',
     'Jinan': '济南', 'Qingdao': '青岛', 'Wuxi': '无锡', 'Nanchang': '南昌', 'Guiyang': '贵阳',
     'Guilin': '桂林', 'Wuhu': '芜湖', 'Dongguan': '东莞', 'Taishan': '台山',
+    'Tianjin': '天津', 'Suzhou': '苏州', 'Nanning': '南宁', 'Shenyang': '沈阳',
+    'Urumqi': '乌鲁木齐', 'Kunming': '昆明', 'Lanzhou': '兰州', 'Harbin': '哈尔滨',
+    'Changchun': '长春', 'Shijiazhuang': '石家庄', 'Taiyuan': '太原', 'Hohhot': '呼和浩特',
+    'Yinchuan': '银川', 'Xining': '西宁', 'Lhasa': '拉萨', 'Haikou': '海口',
+    'Xiamen': '厦门', 'Dalian': '大连', 'Hefei': '合肥', 'Fuzhou': '福州',
     'Hong Kong': '香港', 'Tokyo': '东京', 'Seoul': '首尔', 'Singapore': '新加坡',
     'Los Angeles': '洛杉矶', 'New York': '纽约', 'London': '伦敦', 'Paris': '巴黎',
     'Sydney': '悉尼', 'Bangkok': '曼谷', 'Kuala Lumpur': '吉隆坡', 'Dubai': '迪拜', 'Frankfurt': '法兰克福',
