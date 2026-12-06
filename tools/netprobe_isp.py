@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 QXNET 运营商链路周更
-- 每周按 3 周轮转，刷新 GLOBAL_ISP_MAP 中的运营商到各服务端城市的数据
+- 每周按 4 周轮转，刷新 GLOBAL_ISP_MAP 中的运营商到各服务端城市的数据
 - 使用 Globalping 按 ASN 选择探针，结果写回 net-links.json
 - 未拿到探针或异常值不覆盖现有数据
 """
