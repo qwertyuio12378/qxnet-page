@@ -3100,7 +3100,7 @@
         var CN_SERVER_CITY_OPTIONS = ['上海','北京','广州','深圳','成都','杭州','武汉','西安','重庆'];
         var CN_CLIENT_CITY_OPTIONS = ['自动定位','北京市','上海市','广州市','深圳市','成都市','杭州市','武汉市','西安市','重庆市','南京市','天津市','苏州市','长沙市','郑州市','南宁市','青岛市','沈阳市','乌鲁木齐市','昆明市','兰州市','哈尔滨市','长春市','石家庄市','太原市','呼和浩特市','银川市','西宁市','拉萨市','海口市','厦门市','大连市','合肥市','福州市','南昌市','贵阳市'];
         var CN_ISP_OPTIONS = ['中国电信','中国联通','中国移动','中国广电'];
-        var GLOBAL_CITY_OPTIONS = ['香港','首尔','东京','新加坡','纽约','洛杉矶','伦敦','巴黎','悉尼'];
+        var GLOBAL_CITY_OPTIONS = ['香港','首尔','东京','新加坡','曼谷','吉隆坡','迪拜','法兰克福','纽约','洛杉矶','伦敦','巴黎','悉尼'];
         var GLOBAL_CROSS_BORDER_SERVER_OPTIONS = ['上海','北京','广州','深圳','成都','杭州','武汉','西安','重庆'].concat(GLOBAL_CITY_OPTIONS);
         var GLOBAL_ISP_MAP = {
             '北京': CN_ISP_OPTIONS.slice(),
@@ -3116,11 +3116,15 @@
             '首尔': ['KT', 'SK Telecom', 'LG U+'],
             '东京': ['NTT', 'KDDI', 'BIGLOBE'],
             '新加坡': ['StarHub', 'M1', 'MyRepublic'],
-            '纽约': ['Verizon'],
-            '洛杉矶': ['T-Mobile', 'Charter'],
-            '伦敦': ['BT', 'Vodafone', 'Virgin Media'],
-            '巴黎': ['Orange', 'Free', 'Bouygues'],
-            '悉尼': ['Telstra', 'Superloop']
+            '纽约': ['Verizon', 'AT&T'],
+            '洛杉矶': ['T-Mobile', 'Charter', 'Spectrum'],
+            '伦敦': ['BT', 'Vodafone', 'Virgin Media', 'Sky', 'Plusnet'],
+            '巴黎': ['Orange', 'Free', 'Bouygues', 'SFR'],
+            '悉尼': ['Telstra', 'Superloop', 'Optus'],
+            '曼谷': ['AIS', 'True'],
+            '吉隆坡': ['TM', 'Maxis'],
+            '迪拜': ['Etisalat'],
+            '法兰克福': ['Vodafone']
         };
         var serverCityOptions = CN_SERVER_CITY_OPTIONS.slice();
 
