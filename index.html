@@ -404,7 +404,7 @@
         <div class="qs-left"><div class="qs-label">客户端</div><div class="qs-sub">选择客户端所在地</div></div>
         <span class="qs-value" id="clientCityLabel">定位中... ›</span>
        </div>
-       <div class="qs-row" onclick="showGenericPicker('isp', '运营商', ispOptions, document.getElementById('ispLabel').textContent.replace(' ›', ''), function(name){ document.getElementById('ispLabel').textContent = name + ' ›'; updateNetStats(); })">
+       <div class="qs-row" id="ispRow" onclick="showGenericPicker('isp', '运营商', ispOptions, document.getElementById('ispLabel').textContent.replace(' ›', ''), function(name){ document.getElementById('ispLabel').textContent = name + ' ›'; updateNetStats(); })">
         <div class="qs-left"><div class="qs-label">运营商</div><div class="qs-sub">选择网络运营商</div></div>
         <span class="qs-value" id="ispLabel">中国移动 ›</span>
        </div>
@@ -3007,9 +3007,25 @@
             if (nt === '1G') return 500;
             return 0;
         }
+        function syncSameCityIsp() {
+            var row = document.getElementById('ispRow');
+            if (!row) return;
+            var s = netCityName(document.getElementById('serverCityLabel').textContent);
+            var c = netCityName(document.getElementById('clientCityLabel').textContent);
+            var same = !!s && !!c && s === c;
+            row.style.display = same ? 'none' : '';
+            if (!same) return;
+            var isGlobal = document.getElementById('templateTypeVal').value === '场景模板(全球)';
+            var opts = isGlobal ? globalIspsFor(c) : CN_ISP_OPTIONS;
+            var cur = document.getElementById('ispLabel').textContent.replace(' \u203a', '');
+            if (opts.length && opts.indexOf(cur) < 0) {
+                document.getElementById('ispLabel').textContent = opts[0] + ' \u203a';
+            }
+        }
         function updateNetStats() {
             window._skipAutoFill = false;
             loadNetLinks();
+            syncSameCityIsp();
             var s = netCityName(document.getElementById('serverCityLabel').textContent);
             var c = netCityName(document.getElementById('clientCityLabel').textContent);
             if (!c) c = locatedClientCity || '';
