@@ -2775,7 +2775,7 @@
             var cLbl = document.getElementById('clientCityLabel');
             if (isGlobal) {
                 // 手动切到“全球”时只显示海外城市；只有编辑“海外↔国内”跨境模板时，
-                // 才临时放开上海/北京/广州/深圳作为服务端或客户端，避免把模板值冲掉。
+                // 才临时放开国内 9 个服务端城市作为服务端或客户端，避免把模板值冲掉。
                 var crossBorder = false;
                 if (!resetScope) {
                     var sv = netCityName(sLbl.textContent);
@@ -3101,12 +3101,17 @@
         var CN_CLIENT_CITY_OPTIONS = ['自动定位','北京市','上海市','广州市','深圳市','成都市','杭州市','武汉市','西安市','重庆市','南京市','天津市','苏州市','长沙市','郑州市','南宁市','青岛市','沈阳市','乌鲁木齐市'];
         var CN_ISP_OPTIONS = ['中国电信','中国联通','中国移动','中国广电'];
         var GLOBAL_CITY_OPTIONS = ['香港','首尔','东京','新加坡','纽约','洛杉矶','伦敦','巴黎','悉尼'];
-        var GLOBAL_CROSS_BORDER_SERVER_OPTIONS = ['上海','北京','广州','深圳'].concat(GLOBAL_CITY_OPTIONS);
+        var GLOBAL_CROSS_BORDER_SERVER_OPTIONS = ['上海','北京','广州','深圳','成都','杭州','武汉','西安','重庆'].concat(GLOBAL_CITY_OPTIONS);
         var GLOBAL_ISP_MAP = {
             '北京': CN_ISP_OPTIONS.slice(),
             '上海': CN_ISP_OPTIONS.slice(),
             '广州': CN_ISP_OPTIONS.slice(),
             '深圳': CN_ISP_OPTIONS.slice(),
+            '成都': CN_ISP_OPTIONS.slice(),
+            '杭州': CN_ISP_OPTIONS.slice(),
+            '武汉': CN_ISP_OPTIONS.slice(),
+            '西安': CN_ISP_OPTIONS.slice(),
+            '重庆': CN_ISP_OPTIONS.slice(),
             '香港': ['PCCW', 'HKBN', 'HGC'],
             '首尔': ['KT', 'SK Telecom', 'LG U+'],
             '东京': ['NTT', 'KDDI', 'BIGLOBE'],
