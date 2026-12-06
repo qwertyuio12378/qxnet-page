@@ -30,7 +30,8 @@ CITY = {
 }
 FOREIGN = {'香港', '首尔', '东京', '新加坡', '纽约', '洛杉矶', '伦敦', '巴黎', '悉尼', '曼谷', '吉隆坡', '迪拜', '法兰克福'}
 SERVERS = ['上海','北京','广州','深圳','成都','杭州','武汉','西安','重庆','香港',
-           '首尔','东京','新加坡','纽约','洛杉矶','伦敦','巴黎','悉尼']
+           '首尔','东京','新加坡','纽约','洛杉矶','伦敦','巴黎','悉尼',
+           '曼谷','吉隆坡','迪拜','法兰克福']
 
 # 服务器城市锚点（按优先级，逐个验证，取第一个可用）
 ANCHOR = {
@@ -63,7 +64,8 @@ CN_PROBES = ['Shanghai+CN','Beijing+CN','Guangzhou+CN','Shenzhen+CN','Chengdu+CN
              'Jinan+CN','Qingdao+CN','Wuxi+CN','Nanchang+CN','Guiyang+CN','Guilin+CN','Wuhu+CN',
              'Dongguan+CN','Taishan+CN']
 OVERSEAS_PROBES = ['Hong+Kong+HK','Tokyo+JP','Seoul+KR','Singapore+SG','Los+Angeles+US',
-                   'New+York+US','London+GB','Paris+FR','Sydney+AU']
+                   'New+York+US','London+GB','Paris+FR','Sydney+AU',
+                   'Bangkok+TH','Kuala+Lumpur+MY','Dubai+AE','Frankfurt+DE']
 
 def haversine(a, b):
     la1, lo1 = CITY[a]; la2, lo2 = CITY[b]
